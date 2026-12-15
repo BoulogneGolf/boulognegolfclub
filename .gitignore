@@ -1,0 +1,11 @@
+.claude/
+.env
+.env.*
+*.local
+node_modules/
+Thumbs.db
+.DS_Store
+
+# No forman parte del sitio publicado
+propuestas/
+supabase/

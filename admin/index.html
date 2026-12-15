@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administración · Boulogne Golf Club</title>
+<link rel="icon" href="../assets/img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm">
+
+<!-- Ingreso -->
+<section id="ingreso" class="ingreso" hidden>
+  <form class="form caja" id="form-ingreso">
+    <h1>Administración</h1>
+    <p class="sub-ing">Boulogne Golf Club</p>
+    <p class="demo-nota" id="demo-nota" hidden>Modo demo: entrá con <b>admin@demo</b> y cualquier clave. Los cambios quedan solo en este navegador.</p>
+    <label>Mail<input type="email" name="email" required autocomplete="username"></label>
+    <label id="campo-clave">Clave<input type="password" name="clave" minlength="8" autocomplete="current-password"></label>
+    <button class="btn" type="submit" id="btn-ingreso">Ingresar</button>
+    <p class="estado-form" id="ingreso-estado" role="status"></p>
+    <div class="links-ing">
+      <button type="button" data-modo="entrar" hidden>Volver a ingresar</button>
+    </div>
+    <p class="volver" style="margin:0">¿Olvidaste tu clave? Pedile a otro administrador que te la cambie.</p>
+    <a href="../index.html" class="volver">← Volver al sitio</a>
+  </form>
+</section>
+
+<!-- Panel -->
+<div id="panel" hidden>
+  <header class="adm-cab">
+    <strong>Administración · Boulogne Golf Club</strong>
+    <span id="quien"></span>
+    <a href="../index.html" target="_blank" rel="noopener">Ver el sitio</a>
+    <button id="salir" class="btn-chico">Salir</button>
+  </header>
+  <nav class="adm-tabs" id="tabs" role="tablist"></nav>
+  <main class="adm-main" id="vista"></main>
+</div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+
+<script>window.BGC_RAIZ = "../";</script>
+<script src="../assets/js/config.js"></script>
+<script src="../data/fotos-base.js"></script>
+<script src="../data/semilla.js"></script>
+<script src="../data/cartas.js"></script>
+<script src="../assets/js/datos.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

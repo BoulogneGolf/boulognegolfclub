@@ -1,0 +1,56 @@
+/* Panel de administración */
+body.adm { background: #eef0ea; font-size: 16px; }
+.ingreso { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: var(--verde-oscuro); }
+.caja { width: 100%; max-width: 420px; }
+.caja h1 { font-size: 2rem; }
+.sub-ing { color: var(--gris); margin: -0.8rem 0 0; }
+.demo-nota { background: #fff4d1; border-radius: 10px; padding: 0.7em 0.9em; margin: 0; font-size: 0.9rem; }
+.links-ing { display: grid; gap: 0.3rem; }
+.links-ing button { background: none; border: 0; color: var(--azul); font: inherit; font-size: 0.92rem; cursor: pointer; text-align: left; padding: 0.2em 0; text-decoration: underline; }
+.volver { font-size: 0.9rem; color: var(--gris); }
+a.volver { display: inline-block; padding: 0.6rem 0; }
+
+.adm-cab { background: var(--verde-oscuro); color: #fff; padding: 0.8rem 1.25rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.adm-cab strong { font-family: var(--titulo); font-size: 1.1rem; margin-right: auto; }
+.adm-cab span { opacity: 0.75; font-size: 0.88rem; }
+.adm-cab a { color: #fff; font-size: 0.9rem; }
+.btn-chico { font: inherit; font-size: 0.88rem; font-weight: 600; padding: 0.4em 0.9em; border-radius: 8px; border: 1.5px solid var(--linea); background: #fff; cursor: pointer; color: var(--tinta); }
+.btn-chico:hover { background: var(--crema); }
+.btn-chico.peligro { color: var(--mal); border-color: #e6bcb9; }
+.btn-chico.on { background: var(--verde); color: #fff; border-color: var(--verde); }
+
+.adm-tabs { display: flex; gap: 0.3rem; overflow-x: auto; padding: 0.7rem 1.25rem 0; background: #fff; border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 10; }
+.adm-tabs button { font: inherit; font-weight: 600; font-size: 0.95rem; padding: 0.7em 1em; border: 0; background: none; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; color: var(--gris); }
+.adm-tabs button[aria-selected="true"] { color: var(--bordo); border-bottom-color: var(--bordo); }
+.adm-tabs .globo { background: var(--bordo); color: #fff; border-radius: 999px; font-size: 0.72rem; padding: 0.1em 0.55em; margin-left: 0.3em; }
+
+.adm-main { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.25rem 5rem; }
+.adm-main h2 { font-size: 1.7rem; margin-bottom: 0.3em; }
+.adm-main .ayuda { color: var(--gris); margin-bottom: 1.3rem; }
+.adm-main .form { margin-bottom: 1.5rem; border-radius: 14px; }
+.adm-main h3 { font-size: 1.25rem; margin: 1.8rem 0 0.8rem; }
+.fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 600px) { .fila2 { grid-template-columns: 1fr; } }
+.check { display: flex !important; align-items: center; gap: 0.6rem; }
+.check input { width: 20px; height: 20px; }
+.acciones { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+
+.item { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 0.9rem 1rem; display: flex; gap: 1rem; align-items: center; margin-bottom: 0.6rem; }
+.item img { width: 76px; height: 58px; object-fit: cover; border-radius: 8px; flex: none; background: var(--linea); }
+.item .txt { flex: 1; min-width: 0; }
+.item .txt b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .txt span { color: var(--gris); font-size: 0.86rem; }
+.item .txt p { margin: 0.4em 0 0; white-space: pre-wrap; font-size: 0.95rem; }
+.item.alto { align-items: flex-start; }
+.etq { font-size: 0.72rem; font-weight: 700; background: #eee; border-radius: 6px; padding: 0.15em 0.5em; margin-left: 0.4em; vertical-align: middle; }
+@media (max-width: 560px) { .item { flex-wrap: wrap; } .item .acciones { width: 100%; } }
+
+.fotos-adm { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.fa { background: #fff; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
+.fa img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.fa div { padding: 0.45rem; display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.fa .btn-chico { font-size: 0.76rem; padding: 0.3em 0.55em; }
+.fa small { display: block; padding: 0.4rem 0.5rem 0; color: var(--gris); letter-spacing: 0; text-transform: none; font-weight: 500; }
+
+.aviso { position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 0.8em 1.3em; border-radius: 999px; font-weight: 600; z-index: 200; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); max-width: 92vw; text-align: center; }
+.aviso.mal { background: var(--mal); }
