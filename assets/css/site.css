@@ -179,13 +179,15 @@ main.angosta { max-width: 780px; }
 .vacio { color: var(--gris); font-style: italic; }
 .nota { color: var(--gris); font-size: 0.9rem; }
 
-.nov { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1rem, 3vw, 2.2rem); background: var(--papel); border: 1px solid var(--linea); border-radius: 20px; overflow: hidden; margin-bottom: 1.5rem; }
-.nov img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+/* La imagen de la novedad va entera, sin recortar: sirve la placa vertical que se arma para WhatsApp */
+.nov { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: clamp(1rem, 3vw, 2.2rem); background: var(--papel); border: 1px solid var(--linea); border-radius: 20px; overflow: hidden; margin-bottom: 1.5rem; }
+.nov-img { display: block; background: var(--crema); }
+.nov img { display: block; width: 100%; height: auto; }
 .nov-txt { padding: clamp(1.2rem, 3vw, 2rem); }
 .nov:not(:has(img)) { grid-template-columns: 1fr; }
 .nov time, .aag time, .avances time { color: var(--bordo); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .nov h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 0.3em 0 0.6em; }
-@media (max-width: 700px) { .nov { grid-template-columns: 1fr; } .nov img { max-height: 280px; } }
+@media (max-width: 700px) { .nov { grid-template-columns: 1fr; } }
 
 .aag { display: grid; grid-template-columns: 200px 1fr; gap: 1.2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--linea); text-decoration: none; color: var(--tinta); align-items: center; }
 .aag img { border-radius: 10px; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--linea); }

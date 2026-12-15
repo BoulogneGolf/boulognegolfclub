@@ -43,7 +43,8 @@ window.BGC_SEMILLA = {
     info: {
       direccion: "Colectora Este Panamericana 5445, Boulogne, Buenos Aires",
       telefono: "+54 (011) 4765-7508",
-      email: "admgolfbgc@gmail.com",
+      email: "boulognegolf@bgc.com.ar",
+      whatsapp: "+54 9 11 3451-1544",
       horarios: "Ejemplo: martes a domingo, de 7 a 19 h",
       mapa: "https://www.google.com/maps?q=-34.4860153,-58.5878784",
     },

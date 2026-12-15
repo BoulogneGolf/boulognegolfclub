@@ -83,7 +83,7 @@
       const n = editar ? filas.find((f) => f.id === editar) || {} : {};
       vista().innerHTML = `
         <h2>Novedades del club</h2>
-        <p class="ayuda">Lo que cargues acá aparece en la sección Novedades del sitio.</p>
+        <p class="ayuda">Lo que cargues acá aparece en la sección Novedades del sitio. La más reciente también se ve en la portada.</p>
         <form class="form" id="f">
           <h3 style="margin:0">${n.id ? "Editar novedad" : "Nueva novedad"}</h3>
           <label>Título<input name="titulo" required maxlength="160" value="${esc(n.titulo)}"></label>
@@ -92,7 +92,7 @@
             <label>Fecha<input type="date" name="fecha" required value="${esc(n.fecha || hoy())}"></label>
             <label>Link <span>Opcional. Tiene que empezar con https://</span><input type="url" name="link" placeholder="https://" value="${esc(n.link)}"></label>
           </div>
-          <label>Foto <span>${n.foto_url ? "Ya tiene una foto. Elegí otra solo si la querés cambiar." : "Opcional."}</span><input type="file" name="foto" accept="image/*"></label>
+          <label>Foto <span>${n.foto_url ? "Ya tiene una imagen. Elegí otra solo si la querés cambiar." : "Opcional. Podés subir la misma placa que mandan por WhatsApp: se muestra entera, sin recortar."}</span><input type="file" name="foto" accept="image/*"></label>
           <label class="check"><input type="checkbox" name="publicada" ${n.publicada === false ? "" : "checked"}> Publicada (visible en el sitio)</label>
           <div class="acciones"><button class="btn" type="submit">${n.id ? "Guardar cambios" : "Publicar novedad"}</button>
           ${n.id ? `<button type="button" class="btn-chico" id="cancelar">Cancelar</button>` : ""}</div>
@@ -325,6 +325,7 @@
           <label>Dirección<input name="direccion" maxlength="200" value="${esc(i.direccion)}"></label>
           <div class="fila2"><label>Teléfono<input name="telefono" maxlength="60" value="${esc(i.telefono)}"></label>
           <label>Mail de secretaría<input type="email" name="email" maxlength="120" value="${esc(i.email)}"></label></div>
+          <label>WhatsApp de la administración <span>Con código de país, por ejemplo +54 9 11 1234-5678. Se muestra al pie de todas las páginas.</span><input name="whatsapp" maxlength="40" value="${esc(i.whatsapp)}"></label>
           <label>Horarios <span>Se muestran en la portada, al lado de las condiciones de la cancha.</span><textarea name="horarios" maxlength="1000">${esc(i.horarios)}</textarea></label>
           <label>Link de «Cómo llegar» <span>Un link de Google Maps.</span><input type="url" name="mapa" placeholder="https://" value="${esc(i.mapa)}"></label>
           <div class="acciones"><button class="btn" type="submit">Guardar</button></div>
@@ -333,7 +334,7 @@
         e.preventDefault();
         const d = new FormData(e.target);
         const v = {};
-        for (const k of ["direccion", "telefono", "email", "horarios", "mapa"]) v[k] = d.get(k).trim();
+        for (const k of ["direccion", "telefono", "email", "whatsapp", "horarios", "mapa"]) v[k] = d.get(k).trim();
         await intentar(() => D.guardarAjuste("info", v), "Información guardada");
       };
     },

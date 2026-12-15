@@ -44,6 +44,20 @@
 
   const IG = `<svg class="ig-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>`;
 
+  const WA = `<svg class="ig-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.2c-.3 0-.6.1-.8.4-.3.4-.8 1-.8 2 0 1.100.8 2.300 1.900 3.500 1.200 1.200 2.600 2 3.700 2.200.9.200 1.700-.2 2.200-.8.2-.3.3-.7.2-.9l-1.600-.9c-.2-.1-.5 0-.6.1l-.6.7c-.1.2-.4.2-.6.1-.9-.4-2-1.400-2.500-2.300-.1-.2-.1-.4.1-.6l.5-.6c.1-.2.2-.4.1-.6l-.7-1.800c-.1-.3-.3-.5-.5-.5z" fill="currentColor"/></svg>`;
+  // Link para abrir un chat de WhatsApp con ese número (solo los dígitos)
+  const linkWa = (n) => { const d = String(n || "").replace(/\D/g, ""); return d.length >= 8 ? "https://wa.me/" + d : ""; };
+
+  // Una novedad: la imagen se muestra entera (sirve la misma placa vertical que se manda por WhatsApp)
+  const tarjetaNovedad = (n) => {
+    const l = linkSeguro(n.link);
+    return `<article class="nov">
+      ${n.foto_url ? `<a class="nov-img" href="${esc(BGC.ruta(n.foto_url))}" target="_blank" rel="noopener"><img src="${esc(BGC.ruta(n.foto_url))}" alt="${esc(n.titulo)}" loading="lazy"></a>` : ""}
+      <div class="nov-txt"><time>${esc(fecha(n.fecha))}</time><h2>${esc(n.titulo)}</h2>${parrafos(n.texto)}
+      ${l ? `<a class="btn btn-linea" href="${esc(l)}" target="_blank" rel="noopener">Ver más</a>` : ""}</div>
+    </article>`;
+  };
+
   const NAV = [
     ["historia.html", "Historia", "historia"],
     ["situacion.html", "Defendiendo nuestro Club", "situacion", "nav-defensa"],
@@ -95,6 +109,7 @@
           <h3>Dónde estamos</h3>
           <p>${esc(info.direccion || "")}</p>
           ${info.telefono ? `<p><a href="tel:${esc(info.telefono.replace(/[^+\d]/g, ""))}">${esc(info.telefono)}</a></p>` : ""}
+          ${linkWa(info.whatsapp) ? `<p><a class="pie-ig" href="${esc(linkWa(info.whatsapp))}" target="_blank" rel="noopener">${WA} WhatsApp ${esc(info.whatsapp)}</a></p>` : ""}
           ${info.email ? `<p><a href="mailto:${esc(info.email)}">${esc(info.email)}</a></p>` : ""}
         </div>
         <div>
@@ -164,11 +179,17 @@
   const paginas = {
     async inicio() {
       carrusel($("#carrusel"));
-      const [fotos, cond, info] = await Promise.all([
+      const [fotos, cond, info, novs] = await Promise.all([
         D.listar("fotos", { orden: "orden", asc: true }),
         D.ajuste("condiciones"),
         D.ajuste("info").catch(() => ({})),
+        D.listar("novedades", { orden: "fecha", soloPublicadas: true, limite: 1 }).catch(() => []),
       ]);
+      // Última novedad del club (si no hay ninguna publicada, la sección no se muestra)
+      if (novs.length) {
+        $("#ultima-nov").innerHTML = tarjetaNovedad(novs[0]);
+        $("#ultima").hidden = false;
+      }
       // Condiciones de la cancha y horarios
       const [txt, cls] = ESTADOS[cond.estado] || ESTADOS.abierta;
       const hor = String(info.horarios || "").trim();
@@ -196,16 +217,7 @@
     async novedades() {
       const filas = await D.listar("novedades", { orden: "fecha", soloPublicadas: true });
       $("#lista").innerHTML = filas.length
-        ? filas
-            .map((n) => {
-              const l = linkSeguro(n.link);
-              return `<article class="nov">
-                ${n.foto_url ? `<img src="${esc(BGC.ruta(n.foto_url))}" alt="" loading="lazy">` : ""}
-                <div class="nov-txt"><time>${esc(fecha(n.fecha))}</time><h2>${esc(n.titulo)}</h2>${parrafos(n.texto)}
-                ${l ? `<a class="btn btn-linea" href="${esc(l)}" target="_blank" rel="noopener">Ver más</a>` : ""}</div>
-              </article>`;
-            })
-            .join("")
+        ? filas.map(tarjetaNovedad).join("")
         : `<p class="vacio">Todavía no hay novedades cargadas.</p>`;
     },
 
@@ -309,6 +321,7 @@
       $("#info").innerHTML = `
         <div class="dato"><small>Dirección</small><p>${esc(i.direccion || "")}</p>${mapa ? `<a class="btn btn-linea" href="${esc(mapa)}" target="_blank" rel="noopener">Cómo llegar</a>` : ""}</div>
         <div class="dato"><small>Teléfono</small><p>${i.telefono ? `<a href="tel:${esc(tel)}">${esc(i.telefono)}</a>` : "-"}</p></div>
+        ${linkWa(i.whatsapp) ? `<div class="dato"><small>WhatsApp de la administración</small><p><a href="${esc(linkWa(i.whatsapp))}" target="_blank" rel="noopener">${esc(i.whatsapp)}</a></p></div>` : ""}
         <div class="dato"><small>Secretaría</small><p>${i.email ? `<a href="mailto:${esc(i.email)}">${esc(i.email)}</a>` : "-"}</p></div>
         ${i.horarios ? `<div class="dato"><small>Horarios</small>${parrafos(i.horarios)}</div>` : ""}`;
       // Plano: imagen fija (anda en cualquier lado) que abre Google Maps al tocarla
