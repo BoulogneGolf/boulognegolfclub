@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumate · Boulogne Golf Club</title>
-<meta name="description" content="Mandanos tu foto, tu video o un mensaje. Lo recibe la administración del club.">
+<meta name="description" content="Mandanos tu mensaje o tu foto. Lo recibe la administración del club.">
 <meta property="og:title" content="Sumate · Boulogne Golf Club">
-<meta property="og:description" content="Mandanos tu foto, tu video o un mensaje. Lo recibe la administración del club.">
+<meta property="og:description" content="Mandanos tu mensaje o tu foto. Lo recibe la administración del club.">
 <meta property="og:image" content="assets/fotos/g/galeria-010.jpg">
 <meta name="theme-color" content="#12301f">
 <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
@@ -16,13 +16,14 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-pagina="envianos">
-<section class="titulo-pag"><div><small>Participá</small><h1>¡Sumate con tus novedades!</h1><p>Mandanos tu foto, tu video o un mensaje. Lo recibe la administración del club.</p></div></section>
+<section class="titulo-pag"><div><small>Participá</small><h1>¡Sumate con tus novedades!</h1><p>Mandanos tu mensaje o tu foto. Lo recibe la administración del club.</p></div></section>
 <main class="pag angosta">
 <form class="form" id="form-envio" novalidate>
-  <label>Tu nombre<input name="nombre" maxlength="120" autocomplete="name"></label>
-  <label>Mail o teléfono <span>Opcional, por si el club necesita responderte.</span><input name="contacto" maxlength="160"></label>
-  <label>Mensaje<textarea name="mensaje" maxlength="4000"></textarea></label>
-  <label>Foto o video <span>Opcional. Hasta 45 MB.</span><input type="file" name="archivo" accept="image/*,video/*"></label>
+  <label>Tu nombre<input name="nombre" maxlength="120" autocomplete="name" required></label>
+  <label>Mail <span>Para que el club pueda responderte.</span><input type="email" name="email" maxlength="100" autocomplete="email" required></label>
+  <label>Teléfono <span>Opcional.</span><input type="tel" name="telefono" maxlength="30" autocomplete="tel"></label>
+  <label>Mensaje <span>Contanos qué es, quiénes aparecen y cuándo fue.</span><textarea name="mensaje" maxlength="4000" required></textarea></label>
+  <label>Foto <span>Opcional. JPG, PNG o WebP, hasta 15 MB. Si la administración la aprueba, se publica en Fotos, en «Enviadas por socios».</span><input type="file" name="archivo" accept="image/jpeg,image/png,image/webp"></label>
   <label class="oculto-robots" aria-hidden="true">No completar<input name="web" tabindex="-1" autocomplete="off"></label>
   <button class="btn btn-grande" type="submit">Enviar</button>
   <p class="estado-form" id="envio-estado" role="status"></p>

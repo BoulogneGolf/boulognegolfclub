@@ -288,25 +288,55 @@
 
     // ----- Mensajes recibidos -----
     async mensajes() {
-      const filas = await D.listar("envios", { orden: "creado" });
+      const ALBUM_SOCIOS = "Enviadas por socios";
+      const [filas, pub] = await Promise.all([D.listar("envios", { orden: "creado" }), D.ajuste("envios_publicados")]);
+      const publicados = Array.isArray(pub.ids) ? pub.ids : [];
+      const contacto = (t) => {
+        const mail = (String(t).match(/[^\s@·]+@[^\s@·]+\.[^\s@·]+/) || [])[0];
+        return mail ? esc(t).replace(esc(mail), `<a href="mailto:${esc(mail)}">${esc(mail)}</a>`) : esc(t);
+      };
       vista().innerHTML = `
         <h2>Mensajes recibidos</h2>
-        <p class="ayuda">Lo que la gente manda desde la sección Sumate. Solo lo ven los administradores.</p>
+        <p class="ayuda">Lo que la gente manda desde la sección Sumate. Solo lo ven los administradores. Para responder, tocá el mail. Si alguien mandó una foto y está bien para mostrarla, «Publicar en Fotos» la suma a la galería del sitio, en el álbum «${ALBUM_SOCIOS}».</p>
         ${filas
-          .map(
-            (m) => `<div class="item alto"><div class="txt"><b>${esc(m.nombre || "Sin nombre")}<span class="etq">${esc(m.tipo || "texto")}</span></b>
-            <span>${fechaCorta(m.creado)}${m.contacto ? " · " + esc(m.contacto) : ""}</span>${m.mensaje ? `<p>${esc(m.mensaje)}</p>` : ""}</div>
-            <div class="acciones">${m.archivo ? `<button class="btn-chico" data-ver="${esc(m.archivo)}">Ver archivo</button>` : ""}<button class="btn-chico peligro" data-del="${esc(m.id)}">Borrar</button></div></div>`
-          )
+          .map((m) => {
+            const esFoto = m.archivo && m.tipo !== "video";
+            const ya = publicados.includes(m.id);
+            return `<div class="item alto"><div class="txt"><b>${esc(m.nombre || "Sin nombre")}<span class="etq">${esc(m.tipo || "texto")}</span></b>
+            <span>${fechaCorta(m.creado)}${m.contacto ? " · " + contacto(m.contacto) : ""}</span>${m.mensaje ? `<p>${esc(m.mensaje)}</p>` : ""}</div>
+            <div class="acciones">${m.archivo ? `<button class="btn-chico" data-ver="${esc(m.archivo)}">Ver archivo</button>` : ""}${
+              esFoto ? (ya ? `<button class="btn-chico on" disabled>✓ Publicada en Fotos</button>` : `<button class="btn-chico" data-pub="${esc(m.id)}">Publicar en Fotos</button>`) : ""
+            }<button class="btn-chico peligro" data-del="${esc(m.id)}">Borrar</button></div></div>`;
+          })
           .join("") || `<p class="vacio">No hay mensajes.</p>`}`;
       vista().onclick = async (e) => {
-        const ver = e.target.dataset.ver, del = e.target.dataset.del;
+        const ver = e.target.dataset.ver, del = e.target.dataset.del, pubId = e.target.dataset.pub;
         if (ver) {
           await intentar(async () => {
             const u = await D.urlPrivada(ver);
             if (!u) throw new Error("En el modo demo los archivos no se guardan.");
             window.open(u, "_blank", "noopener");
           });
+        }
+        if (pubId) {
+          const m = filas.find((x) => x.id === pubId);
+          const titulo = prompt("Título que se va a ver con la foto en el sitio:", m.nombre ? `Foto de ${m.nombre}` : "");
+          if (titulo === null) return;
+          e.target.disabled = true;
+          const ok = await intentar(async () => {
+            const u = await D.urlPrivada(m.archivo);
+            if (!u) throw new Error("En el modo demo los archivos no se guardan.");
+            const r = await fetch(u);
+            if (!r.ok) throw new Error("No se pudo leer la foto enviada.");
+            const blob = await r.blob();
+            const s = await subirFoto("galeria", new File([blob], "foto", { type: blob.type }), true);
+            const fotos = await D.listar("fotos", { orden: "orden", asc: true });
+            const orden = fotos.reduce((mx, x) => Math.max(mx, x.orden || 0), 0) + 1;
+            await D.guardar("fotos", { ...s, titulo: titulo.trim().slice(0, 140), album: ALBUM_SOCIOS, portada: false, orden });
+            await D.guardarAjuste("envios_publicados", { ids: [...publicados, m.id].slice(-500) });
+          }, "Foto publicada en la galería");
+          if (ok) S.mensajes();
+          else e.target.disabled = false;
         }
         if (del && confirm("¿Borrar este mensaje?")) {
           if (await intentar(() => D.borrar("envios", del), "Mensaje borrado")) S.mensajes();

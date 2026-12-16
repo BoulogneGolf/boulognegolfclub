@@ -342,31 +342,31 @@
         if (datos.get("web")) return; // trampa para robots
         const archivo = datos.get("archivo");
         const hay = archivo && archivo.size;
-        if (!datos.get("mensaje").trim() && !hay) {
-          est.textContent = "Escribí un mensaje o elegí una foto o video.";
+        const mal = (t) => {
+          est.textContent = t;
           est.className = "estado-form mal";
-          return;
-        }
-        if (hay && archivo.size > 45 * 1024 * 1024) {
-          est.textContent = "El archivo pesa más de 45 MB. Probá con uno más corto o más liviano.";
-          est.className = "estado-form mal";
-          return;
-        }
+        };
+        const nombre = datos.get("nombre").trim(), email = datos.get("email").trim(), tel = datos.get("telefono").trim(), mensaje = datos.get("mensaje").trim();
+        if (!nombre) return mal("Escribí tu nombre.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return mal("Escribí un mail válido, así el club puede responderte.");
+        if (!mensaje) return mal("Escribí un mensaje: contanos qué es o qué querés decirle al club.");
+        if (hay && !/^image\/(jpeg|png|webp)$/.test(archivo.type)) return mal("Solo se pueden mandar fotos (JPG, PNG o WebP). Videos no.");
+        if (hay && archivo.size > 15 * 1024 * 1024) return mal("La foto pesa más de 15 MB. Probá con una más liviana.");
         const b = $("button[type=submit]", f);
         b.disabled = true;
-        est.textContent = hay ? "Enviando… puede tardar si el archivo es grande." : "Enviando…";
+        est.textContent = hay ? "Enviando… puede tardar si la foto es grande." : "Enviando…";
         est.className = "estado-form";
         try {
           let camino = "";
           let tipo = "texto";
           if (hay) {
             camino = await D.subir("envios", archivo);
-            tipo = archivo.type.startsWith("video") ? "video" : "foto";
+            tipo = "foto";
           }
           await D.guardarEnvio({
-            nombre: datos.get("nombre").trim().slice(0, 120),
-            contacto: datos.get("contacto").trim().slice(0, 160),
-            mensaje: datos.get("mensaje").trim().slice(0, 4000),
+            nombre: nombre.slice(0, 120),
+            contacto: (email + (tel ? " · Tel. " + tel : "")).slice(0, 160),
+            mensaje: mensaje.slice(0, 4000),
             archivo: camino,
             tipo,
           });
