@@ -222,10 +222,12 @@
     },
 
     async cancha() {
-      const c = await D.ajuste("condiciones");
+      const [c, info] = await Promise.all([D.ajuste("condiciones"), D.ajuste("info").catch(() => ({}))]);
       const [txt, cls] = ESTADOS[c.estado] || ESTADOS.abierta;
+      const hor = String(info.horarios || "").trim();
       $("#cancha").innerHTML = `
-        <div class="estado-grande ${cls}"><span class="punto ${cls}"></span><div><small>${esc(txt)}</small><h2>${esc(c.titulo || txt)}</h2></div></div>
+        <div class="estado-grande ${cls}"><span class="punto ${cls}"></span><div><small>${esc(txt)}</small><h2>${esc(c.titulo || txt)}</h2></div>
+          <div class="horarios"><small>Horarios</small><p>${hor ? esc(hor).replace(/\n/g, "<br>") : "A confirmar"}</p></div></div>
         <div class="prosa">${parrafos(c.detalle) || "<p>Sin avisos por el momento.</p>"}</div>
         ${c.fecha ? `<p class="nota">Última actualización: ${esc(fecha(c.fecha))}</p>` : ""}`;
     },
